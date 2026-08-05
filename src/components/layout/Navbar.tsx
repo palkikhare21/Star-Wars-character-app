@@ -23,7 +23,7 @@ const Navbar = () => {
           </button>
 
           <a
-            href="https://github.com/"
+            href="https://github.com/palkikhare21/Star-Wars-character-app"
             target="_blank"
             rel="noreferrer"
             className="flex items-center gap-2 text-sm font-medium text-gray-600 transition hover:text-blue-600"

@@ -1,6 +1,5 @@
-import React from 'react'
-import { FaArrowRight, FaGithub } from 'react-icons/fa'
 
+import { FaArrowRight, FaGithub } from 'react-icons/fa'
 const Hero = () => {
   return (
     <div  className="relative overflow-hidden bg-white">
@@ -32,7 +31,9 @@ const Hero = () => {
 
 
         <a
-            href="#"
+            href="https://github.com/palkikhare21/Star-Wars-character-app"
+            target="_blank"
+            rel="noreferrer"
             className="flex items-center gap-2 rounded-xl border border-gray-300 px-6 py-3 font-medium text-gray-700 transition hover:bg-gray-100"
           >
             <FaGithub />
