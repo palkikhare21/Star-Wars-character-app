@@ -15,36 +15,36 @@ const CharacterCard = ({ character, onClick }: Props) => {
     : "human"; // default to human style if no species
 
   let speciesName = "Human";
-  let cardColorClass = "border-blue-200 bg-blue-50/30";
-  let badgeColorClass = "bg-blue-100 text-blue-700";
+  let cardColorClass = "border-blue-900/50 bg-blue-900/10";
+  let badgeColorClass = "bg-blue-900/40 text-blue-300";
 
   switch (speciesId) {
     case "2":
       speciesName = "Droid";
-      cardColorClass = "border-gray-300 bg-gray-50/50";
-      badgeColorClass = "bg-gray-200 text-gray-700";
+      cardColorClass = "border-slate-700 bg-slate-800/40";
+      badgeColorClass = "bg-slate-700 text-slate-300";
       break;
     case "3":
       speciesName = "Wookiee";
-      cardColorClass = "border-amber-200 bg-amber-50/30";
-      badgeColorClass = "bg-amber-100 text-amber-700";
+      cardColorClass = "border-amber-900/50 bg-amber-900/10";
+      badgeColorClass = "bg-amber-900/40 text-amber-300";
       break;
     case "4":
       speciesName = "Rodian";
-      cardColorClass = "border-emerald-200 bg-emerald-50/30";
-      badgeColorClass = "bg-emerald-100 text-emerald-700";
+      cardColorClass = "border-emerald-900/50 bg-emerald-900/10";
+      badgeColorClass = "bg-emerald-900/40 text-emerald-300";
       break;
     case "5":
       speciesName = "Hutt";
-      cardColorClass = "border-orange-200 bg-orange-50/30";
-      badgeColorClass = "bg-orange-100 text-orange-700";
+      cardColorClass = "border-orange-900/50 bg-orange-900/10";
+      badgeColorClass = "bg-orange-900/40 text-orange-300";
       break;
     case "1":
     default:
       speciesName = character.species.length === 0 ? "Unknown" : "Alien";
       if (character.species.length > 0 && speciesId !== "1") {
-        cardColorClass = "border-purple-200 bg-purple-50/30";
-        badgeColorClass = "bg-purple-100 text-purple-700";
+        cardColorClass = "border-purple-900/50 bg-purple-900/10";
+        badgeColorClass = "bg-purple-900/40 text-purple-300";
       }
       if (speciesId === "1") speciesName = "Human";
       break;
@@ -60,11 +60,11 @@ const CharacterCard = ({ character, onClick }: Props) => {
       className={`group cursor-pointer overflow-hidden rounded-2xl border ${cardColorClass} shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl`}
     >
       {/* {image} */}
-      <div className="relative overflow-hidden h-64 bg-gray-100">
+      <div className="relative overflow-hidden h-64 bg-slate-800">
         {!isImageLoaded && (
-          <div className="absolute inset-0 flex items-center justify-center bg-gray-100">
+          <div className="absolute inset-0 flex items-center justify-center bg-slate-800">
             {/* Sleek CSS3 Spinner */}
-            <div className="h-10 w-10 animate-spin rounded-full border-4 border-gray-200 border-t-gray-800" />
+            <div className="h-10 w-10 animate-spin rounded-full border-4 border-slate-700 border-t-blue-500" />
           </div>
         )}
         <img
@@ -80,28 +80,28 @@ const CharacterCard = ({ character, onClick }: Props) => {
       {/* {content} */} 
       <div className="space-y-5 p-6">
         <div>
-          <h3 className="text-2xl font-bold text-gray-900">
+          <h3 className="text-2xl font-bold text-white">
             {character.name}
           </h3>
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-sm text-slate-400">
             {character.gender.toUpperCase()}
           </p>
         </div>
 
         {/* Stats */}
         <div className="grid grid-cols-2 gap-3 text-sm">
-          <div className="flex flex-col items-center justify-center rounded-xl bg-gray-100 p-4">
-            <p className="text-gray-500">Height</p>
-            <p className="mt-1 text-lg font-semibold text-gray-900">
+          <div className="flex flex-col items-center justify-center rounded-xl bg-slate-800/50 p-4 border border-slate-700/50">
+            <p className="text-slate-400">Height</p>
+            <p className="mt-1 text-lg font-semibold text-white">
               {character.height === "unknown"
                 ? "Unknown"
                 : `${character.height} cm`}
             </p>
           </div>
 
-          <div className="flex flex-col items-center justify-center rounded-xl bg-gray-100 p-4">
-            <p className="text-gray-500">Mass</p>
-            <p className="mt-1 text-lg font-semibold text-gray-900">
+          <div className="flex flex-col items-center justify-center rounded-xl bg-slate-800/50 p-4 border border-slate-700/50">
+            <p className="text-slate-400">Mass</p>
+            <p className="mt-1 text-lg font-semibold text-white">
               {character.mass === "unknown"
                 ? "Unknown"
                 : `${character.mass} kg`}
@@ -111,7 +111,7 @@ const CharacterCard = ({ character, onClick }: Props) => {
 
         {/* Birth Year */}
         <div className="flex items-center justify-between">
-          <span className="rounded-full bg-slate-100 px-4 py-2 text-xs font-semibold text-slate-700">
+          <span className="rounded-full bg-slate-800 border border-slate-700 px-4 py-2 text-xs font-semibold text-slate-300">
             {character.birth_year}
           </span>
           <span className={`rounded-full px-3 py-1 text-xs font-semibold ${badgeColorClass}`}>

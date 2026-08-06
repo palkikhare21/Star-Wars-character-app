@@ -20,17 +20,17 @@ const CharacterModal = ({ character, onClose }: CharacterModalProps) => {
       {/* Modal */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl m-4 rounded-3xl bg-white p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto"
+        className="w-full max-w-2xl m-4 rounded-3xl bg-slate-900 border border-slate-700 p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto text-slate-200"
       >
         {/* Header */}
         <div className="mb-6 flex items-center justify-between">
-          <h2 className="text-3xl font-bold">
+          <h2 className="text-3xl font-bold text-white">
             {character.name}
           </h2>
 
           <button
             onClick={onClose}
-            className="text-3xl text-gray-400 hover:text-black"
+            className="text-3xl text-slate-500 hover:text-white"
           >
             ×
           </button>
@@ -38,27 +38,27 @@ const CharacterModal = ({ character, onClose }: CharacterModalProps) => {
 
         <div className="grid grid-cols-2 gap-4 sm:gap-6">
           <div>
-            <p className="text-gray-500">Height</p>
+            <p className="text-slate-400">Height</p>
             <p>{Number(character.height) / 100} m</p>
           </div>
 
           <div>
-            <p className="text-gray-500">Mass</p>
+            <p className="text-slate-400">Mass</p>
             <p>{character.mass} kg</p>
           </div>
 
           <div>
-            <p className="text-gray-500">Birth Year</p>
+            <p className="text-slate-400">Birth Year</p>
             <p>{character.birth_year}</p>
           </div>
 
           <div>
-            <p className="text-gray-500">Films</p>
+            <p className="text-slate-400">Films</p>
             <p>{character.films.length}</p>
           </div>
 
           <div>
-            <p className="text-gray-500">Created</p>
+            <p className="text-slate-400">Created</p>
             <p>
               {format(
                 new Date(character.created),
@@ -67,19 +67,19 @@ const CharacterModal = ({ character, onClose }: CharacterModalProps) => {
             </p>
           </div>
         </div>
-        <hr className="my-8" />
+        <hr className="my-8 border-slate-800" />
 
-<h3 className="mb-5 text-xl font-semibold">
+<h3 className="mb-5 text-xl font-semibold text-white">
     Homeworld
 </h3>
 
 {isLoading ? (
-    <p>Loading planet...</p>
+    <p className="text-slate-400">Loading planet...</p>
 ) : (
     <div className="grid grid-cols-2 gap-4 sm:gap-6">
 
         <div>
-            <p className="text-gray-500">
+            <p className="text-slate-400">
                 Planet
             </p>
 
@@ -87,7 +87,7 @@ const CharacterModal = ({ character, onClose }: CharacterModalProps) => {
         </div>
 
         <div>
-            <p className="text-gray-500">
+            <p className="text-slate-400">
                 Terrain
             </p>
 
@@ -95,7 +95,7 @@ const CharacterModal = ({ character, onClose }: CharacterModalProps) => {
         </div>
 
         <div>
-            <p className="text-gray-500">
+            <p className="text-slate-400">
                 Climate
             </p>
 
@@ -103,7 +103,7 @@ const CharacterModal = ({ character, onClose }: CharacterModalProps) => {
         </div>
 
         <div>
-            <p className="text-gray-500">
+            <p className="text-slate-400">
                 Residents
             </p>
 

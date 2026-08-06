@@ -51,11 +51,11 @@ const Home = () => {
     >
       {/* Heading */}
       <div className="mb-10">
-        <h2 className="text-4xl font-bold text-gray-900">
+        <h2 className="text-4xl font-bold text-white">
           Characters
         </h2>
 
-        <p className="mt-2 text-gray-600">
+        <p className="mt-2 text-slate-400">
           Showing {currentCharacters.length} of {data.length} characters
         </p>
       </div>
@@ -68,7 +68,7 @@ const Home = () => {
           setSearch(e.target.value);
           setCurrentPage(1); // Reset page on search
         }}
-        className="mb-10 w-full rounded-xl border border-gray-300 p-4 focus:border-blue-500 outline-none"
+        className="mb-10 w-full rounded-xl border border-slate-700 bg-slate-900/50 p-4 text-white focus:border-blue-500 focus:bg-slate-800 outline-none placeholder:text-slate-500"
       />
 
       {/* Character Grid */}
