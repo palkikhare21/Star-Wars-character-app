@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useCharacters } from "../hooks/useCharacters";
+import Loading from "../components/states/Loading";
 import CharacterCard from "../components/cards/CharacterCard";
 import type { Character } from "../types/character";
 import CharacterModal from "../components/modal/CharacterModal";
@@ -9,17 +10,12 @@ const ITEMS_PER_PAGE = 12;
 const Home = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedCharacter, setSelectedCharacter] = useState<Character | null>(null);
+  const [search, setSearch] = useState("");
 
   const { data, isLoading, isError } = useCharacters();
 
   if (isLoading) {
-    return (
-      <div className="flex h-60 items-center justify-center">
-        <p className="text-lg font-medium text-gray-500">
-          Loading characters...
-        </p>
-      </div>
-    );
+    return <Loading />;
   }
 
   if (isError) {
@@ -35,11 +31,15 @@ const Home = () => {
   if (!data) return null;
 
   // Pagination
-  const totalPages = Math.ceil(data.length / ITEMS_PER_PAGE);
+  const filteredCharacters = data.filter((character) =>
+    character.name.toLowerCase().includes(search.toLowerCase())
+  );
+
+  const totalPages = Math.ceil(filteredCharacters.length / ITEMS_PER_PAGE);
 
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
 
-  const currentCharacters = data.slice(
+  const currentCharacters = filteredCharacters.slice(
     startIndex,
     startIndex + ITEMS_PER_PAGE
   );
@@ -59,6 +59,17 @@ const Home = () => {
           Showing {currentCharacters.length} of {data.length} characters
         </p>
       </div>
+
+      <input
+        type="text"
+        placeholder="Search characters..."
+        value={search}
+        onChange={(e) => {
+          setSearch(e.target.value);
+          setCurrentPage(1); // Reset page on search
+        }}
+        className="mb-10 w-full rounded-xl border border-gray-300 p-4 focus:border-blue-500 outline-none"
+      />
 
       {/* Character Grid */}
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

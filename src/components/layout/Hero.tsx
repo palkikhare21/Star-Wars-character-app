@@ -1,5 +1,6 @@
 
 import { FaArrowRight, FaGithub } from 'react-icons/fa'
+
 const Hero = () => {
   return (
     <div  className="relative overflow-hidden bg-white">
@@ -13,7 +14,7 @@ const Hero = () => {
           Star Wars Character Explorer
         </span>
 
-        <h1 className="text-6xl lg:text-7xl font-bold letter-spacing-tight text-gray-800">
+        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold letter-spacing-tight text-gray-800">
           Explore the <br />
           Star Wars Universe
         </h1>

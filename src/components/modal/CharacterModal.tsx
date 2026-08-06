@@ -1,5 +1,7 @@
 import type { Character } from "../../types/character";
 import { format } from "date-fns";
+import { useHomeworld } from "../../hooks/useHomeworld";
+
 
 interface CharacterModalProps {
   character: Character;
@@ -7,17 +9,18 @@ interface CharacterModalProps {
 }
 
 const CharacterModal = ({ character, onClose }: CharacterModalProps) => {
+  const { data: planet, isLoading } = useHomeworld(character.homeworld);
 
-    return(
+  return (
 
-         <div
+    <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-md"
       onClick={onClose}
     >
       {/* Modal */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl rounded-3xl bg-white p-8 shadow-2xl"
+        className="w-full max-w-2xl m-4 rounded-3xl bg-white p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto"
       >
         {/* Header */}
         <div className="mb-6 flex items-center justify-between">
@@ -33,7 +36,7 @@ const CharacterModal = ({ character, onClose }: CharacterModalProps) => {
           </button>
         </div>
 
-        <div className="grid grid-cols-2 gap-6">
+        <div className="grid grid-cols-2 gap-4 sm:gap-6">
           <div>
             <p className="text-gray-500">Height</p>
             <p>{Number(character.height) / 100} m</p>
@@ -64,6 +67,51 @@ const CharacterModal = ({ character, onClose }: CharacterModalProps) => {
             </p>
           </div>
         </div>
+        <hr className="my-8" />
+
+<h3 className="mb-5 text-xl font-semibold">
+    Homeworld
+</h3>
+
+{isLoading ? (
+    <p>Loading planet...</p>
+) : (
+    <div className="grid grid-cols-2 gap-4 sm:gap-6">
+
+        <div>
+            <p className="text-gray-500">
+                Planet
+            </p>
+
+            <p>{planet?.name}</p>
+        </div>
+
+        <div>
+            <p className="text-gray-500">
+                Terrain
+            </p>
+
+            <p>{planet?.terrain}</p>
+        </div>
+
+        <div>
+            <p className="text-gray-500">
+                Climate
+            </p>
+
+            <p>{planet?.climate}</p>
+        </div>
+
+        <div>
+            <p className="text-gray-500">
+                Residents
+            </p>
+
+            <p>{planet?.residents.length}</p>
+        </div>
+
+    </div>
+)}
       </div>
     </div>
   );
